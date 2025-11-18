@@ -34,12 +34,15 @@ df_aif[protected_attribute] = df_aif[protected_attribute].apply(lambda x: 1 if x
 # Binary Classification: Score >= 4 predicts high risk (1)
 df_aif['predicted'] = (df_aif[score_column] >= 4).astype(int)
 
-# Create separate DataFrames for true and predicted datasets to ensure they differ only in labels
+# FIXED: Create datasets with the SAME column names, different values
+# Both datasets should have 'race' and 'two_year_recid' columns
 df_true = df_aif[['race', 'two_year_recid']].copy()
 df_pred = df_aif[['race', 'predicted']].copy()
+# CRITICAL FIX: Rename 'predicted' to 'two_year_recid' so datasets have identical structure
+df_pred.rename(columns={'predicted': 'two_year_recid'}, inplace=True)
 
 dataset = BinaryLabelDataset(df=df_true, label_names=['two_year_recid'], protected_attribute_names=['race'])
-pred_dataset = BinaryLabelDataset(df=df_pred, label_names=['predicted'], protected_attribute_names=['race'])
+pred_dataset = BinaryLabelDataset(df=df_pred, label_names=['two_year_recid'], protected_attribute_names=['race'])
 
 # Unprivileged Group: African-American (1)
 unprivileged_groups = [{'race': 1}]
@@ -95,3 +98,5 @@ plt.title('Key Fairness Metrics Summary')
 plt.ylabel('Value')
 plt.savefig('visualizations/metric_summary.png')
 plt.close()
+
+print("\n✅ Analysis complete! Visualizations saved to 'visualizations/' folder.")
