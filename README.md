@@ -21,23 +21,31 @@ AI Fairness 360 (AIF360) is an open-source toolkit for detecting and mitigating 
 
 ## Visualizations
 
-The following visualizations illustrate the racial bias found in the COMPAS dataset based on the fairness metrics.
+The following visualizations illustrate the racial bias found in the COMPAS dataset.
 
-### Disparate Impact
+### Distribution of COMPAS Scores
 
-This chart shows the Disparate Impact, which measures the ratio of favorable outcomes for the unprivileged group (African-American) compared to the privileged group (Caucasian). A value below 0.8 is often considered evidence of adverse impact.
+This chart shows the distribution of the COMPAS decile scores (from 1 to 10) for both African-American and Caucasian individuals.
 
-![Disparate Impact](visualizations/disparate_impact.png)
+![Disparate Impact](visualizations/score_distribution.png)
 
-*The chart indicates a significant disparate impact, as the ratio is well below 1.0, suggesting that African-American individuals are less likely to receive a favorable outcome (not being flagged as high-risk) compared to their Caucasian counterparts.*
+*The distribution for African-Americans is skewed towards higher scores (higher risk), while the distribution for Caucasians is skewed towards lower scores. This visual evidence suggests a disparity in how risk is assigned across racial groups.*
 
 ### False Positive Rate (FPR) Comparison
 
 This visualization compares the False Positive Rates between the two groups. A false positive occurs when an individual who did not recidivate is incorrectly classified as high-risk.
 
-![False Positive Rate Difference](visualizations/fpr_difference.png)
+![False Positive Rate Difference](visualizations/fpr_comparison.png)
 
 *As shown, the False Positive Rate for the African-American group is substantially higher than for the Caucasian group. This means that African-Americans who will not re-offend are incorrectly flagged as high-risk at a much higher rate than Caucasians.*
+
+### Key Fairness Metrics Summary
+
+This chart provides a summary of three key group fairness metrics calculated by the audit.
+
+![Key Fairness Metrics Summary](visualizations/metric_summary.png)
+
+*This summary highlights the core findings: a **Disparate Impact** value less than 1, a positive **FPR Difference** (indicating higher false positives for the unprivileged group), and a negative **FNR Difference** (indicating higher false negatives for the privileged group). Together, these metrics point to systemic bias in the COMPAS scores.*
 
 ## How to Run
 
